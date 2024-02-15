@@ -55,7 +55,6 @@
 /dev/video55              0666   system     graphics
 /dev/g2d                  0660   system     graphics
 /dev/fimg2d               0666   system     graphics
-/dev/i2c-2                0660   system     system
 /dev/HPD                  0660   system     system
 
 # wfd
@@ -76,7 +75,7 @@
 
 # jpeg
 /dev/m2m1shot_jpeg	      0660   media      media
-/dev/video12              0660   system     system
+/dev/video12              0666   system     system
 
 # audio
 /dev/seiren                     0660   system     audio
@@ -150,6 +149,10 @@
 # Sensors (USF)
 /dev/acd-com.google.usf  		0660   system     system
 /dev/acd-com.google.usf.non_wake_up  	0660   system     system
+
+# CHRE
+/dev/acd-com.google.chre  		0660   system     system
+/dev/acd-com.google.chre.non_wake_up  	0660   system     system
 
 # LWIS
 /dev/lwis*               0660   system     system
