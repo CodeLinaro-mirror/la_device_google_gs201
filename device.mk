@@ -212,6 +212,7 @@ USE_LASSEN_OEMHOOK := true
 ifneq ($(BOARD_WITHOUT_RADIO),true)
     PRODUCT_SOONG_NAMESPACES += vendor/google/tools/power-anomaly-sitril
     $(call soong_config_set,sitril,use_lassen_oemhook_with_radio,true)
+    $(call soong_config_set,grilservice,use_google_qns,true)
 endif
 
 # Use for GRIL
@@ -386,9 +387,6 @@ include device/google/gs-common/insmod/insmod.mk
 # For creating dtbo image
 PRODUCT_HOST_PACKAGES += \
 	mkdtimg
-
-PRODUCT_PACKAGES += \
-	messaging
 
 # CHRE
 ## tools
@@ -1152,7 +1150,7 @@ include hardware/google/pixel/wifi_ext/device.mk
 
 # Battery Stats Viewer
 PRODUCT_PACKAGES_DEBUG += BatteryStatsViewer
-PRODUCT_PACKAGES += dump_power_gs201.sh
+include device/google/gs201/dumpstate/item.mk
 
 # Install product specific framework compatibility matrix
 # (TODO: b/169535506) This includes the FCM for system_ext and product partition.
